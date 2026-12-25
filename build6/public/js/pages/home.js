@@ -1,0 +1,70 @@
+import * as api from '../api.js';
+import { el, clear, formatMoney, formatDate } from '../ui.js';
+
+const form = document.querySelector('#filters');
+const list = document.querySelector('#events');
+const status = document.querySelector('#status');
+const citySelect = document.querySelector('#city');
+let latestLoad = 0;
+
+function readFilters() {
+  const data = new FormData(form);
+  const maxDalasi = data.get('maxPrice');
+  return {
+    q: data.get('q'),
+    city: data.get('city'),
+    sort: data.get('sort'),
+    // The screen takes dalasi; the API takes whole cents. Convert once, here.
+    maxPriceCents: maxDalasi === '' ? undefined : Math.round(Number(maxDalasi) * 100),
+  };
+}
+
+function card(event) {
+  const prices = event.tiers.map((t) => t.priceCents);
+  const left = event.tiers.reduce((sum, t) => sum + t.seatsLeft, 0);
+  return el('li', { class: 'card' }, [
+    el('h2', {}, [el('a', { href: `/event.html?id=${encodeURIComponent(event.id)}`, text: event.title })]),
+    el('p', { class: 'meta', text: `${event.city} · ${event.venue}` }),
+    el('p', { class: 'meta', text: formatDate(event.startsAt) }),
+    el('p', { class: 'price', text: `From ${formatMoney(Math.min(...prices))}` }),
+    left === 0
+      ? el('p', { class: 'badge badge-soldout', text: 'Sold out' })
+      : el('p', { class: 'meta', text: `${left} seats left` }),
+  ]);
+}
+
+async function load() {
+  const loadId = ++latestLoad;
+  status.textContent = 'Loading events…';
+  clear(list);
+  try {
+    const { events } = await api.listEvents(readFilters());
+    if (loadId !== latestLoad) return;
+    if (events.length === 0) {
+      status.textContent = 'No events match. Try changing the filters.';
+      return;
+    }
+    status.textContent = `${events.length} event(s) found`;
+    list.append(...events.map(card));
+  } catch (error) {
+    if (loadId !== latestLoad) return;
+    status.textContent = `Could not load events: ${error.message}`;
+  }
+}
+
+async function fillCities() {
+  const { events } = await api.listEvents();
+  const cities = [...new Set(events.map((e) => e.city))].sort();
+  citySelect.append(...cities.map((city) => el('option', { value: city, text: city })));
+}
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  load();
+});
+for (const id of ['city', 'sort']) {
+  document.querySelector(`#${id}`).addEventListener('change', load);
+}
+
+await fillCities();
+load();
