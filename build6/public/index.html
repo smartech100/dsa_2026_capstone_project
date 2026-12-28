@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Browse and book events around The Gambia.">
+    <title>Events in The Gambia</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Gambia Events</a>
+      <span class="country-label">The Gambia</span>
+    </header>
+    <main>
+      <p class="eyebrow">Discover what is happening</p>
+      <h1>Find an event</h1>
+      <form id="filters" class="filters">
+        <div class="field">
+          <label for="q">Search events</label>
+          <input id="q" name="q" type="search" placeholder="Event or venue">
+        </div>
+        <div class="field">
+          <label for="city">City or town</label>
+          <select id="city" name="city">
+            <option value="">All cities and towns</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="maxPrice">Maximum price (GMD)</label>
+          <input id="maxPrice" name="maxPrice" type="number" min="0" step="0.01" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select id="sort" name="sort">
+            <option value="date">Date</option>
+            <option value="price">Price</option>
+            <option value="availability">Availability</option>
+          </select>
+        </div>
+        <button type="submit" class="primary">Apply filters</button>
+      </form>
+      <p id="status" role="status" class="status" aria-live="polite"></p>
+      <ul id="events" class="event-list"></ul>
+    </main>
+    <footer><p>Ticket prices are shown in Gambian dalasis (GMD).</p></footer>
+    <script type="module" src="/js/pages/home.js"></script>
+  </body>
+</html>

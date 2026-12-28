@@ -1,0 +1,4 @@
+data/ticketing.sqlite
+data/ticketing.sqlite-shm
+data/ticketing.sqlite-wal
+.env*
