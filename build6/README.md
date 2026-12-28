@@ -107,6 +107,19 @@ It creates an isolated in-memory SQLite database and sends 50 simultaneous
 booking attempts for the final seat. The atomic reservation allows exactly one
 booking to succeed; `test/oversell.test.js` covers this guarantee.
 
+## Build 6: browse and book Gambian events
+
+The Build 6 browser frontend is in `public/`. It uses plain HTML, CSS and
+browser ES modules with a mock API layer; the pages do not call `fetch`. Its
+fixtures use Gambian cities and whole bututs, formatted as Gambian dalasis.
+
+```bash
+npm start
+```
+
+Then open http://localhost:3000/. See [docs/build-6.md](docs/build-6.md) for
+the acceptance checks. Run `npm test` for the frontend and backend tests.
+
 ## Build 1: run it
 
 Build 1 is the domain core: the rules of booking, running in the terminal. There is no website, API or database yet. Those arrive in later builds.
@@ -177,6 +190,7 @@ Follow the "Done when" list in [docs/build-1.md](docs/build-1.md). Work on a bra
 - Work on a branch called `build-N`, open a pull request, merge to `main`. Do not push straight to `main`.
 - Never commit secrets, passwords or `.env` files.
 - Money is stored as whole-number cents; the localized website displays ticket prices in Gambian dalasi (GMD).
+- Money is stored as whole numbers of the smallest unit (never as decimals); the localized website represents ticket prices in bututs and displays them in Gambian dalasi (GMD).
 - You are responsible for every line of your project, including the lines the AI wrote.
 
 ## Project layout

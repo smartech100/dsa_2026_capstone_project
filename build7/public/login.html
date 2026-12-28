@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in | Gambia Events</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Gambia Events</a>
+      <a href="/">All events</a>
+    </header>
+    <main>
+      <h1>Your account</h1>
+      <p id="page-status" class="status" role="status" aria-live="polite"></p>
+      <div class="account-grid">
+        <section class="card">
+          <h2>Sign in</h2>
+          <form id="login-form" class="stack">
+            <label class="field">Email <input name="email" type="email" autocomplete="email" required></label>
+            <label class="field">Password <input name="password" type="password" autocomplete="current-password" required></label>
+            <button class="primary" type="submit">Sign in</button>
+            <p class="error" role="alert"></p>
+          </form>
+        </section>
+        <section class="card">
+          <h2>Create an account</h2>
+          <form id="signup-form" class="stack">
+            <label class="field">Email <input name="email" type="email" autocomplete="email" required></label>
+            <label class="field">Password (at least 8 characters)
+              <input name="password" type="password" minlength="8" autocomplete="new-password" required>
+            </label>
+            <label class="field">Account role
+              <select name="role" required>
+                <option value="attendee">Attendee</option>
+                <option value="organizer">Organizer</option>
+                <option value="staff">Staff</option>
+              </select>
+            </label>
+            <button class="primary" type="submit">Create account</button>
+            <p class="error" role="alert"></p>
+          </form>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/js/pages/login.js"></script>
+  </body>
+</html>

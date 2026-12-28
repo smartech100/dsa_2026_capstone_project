@@ -74,7 +74,7 @@ describe('HTTP app', () => {
   it('serves public files and refuses paths outside the public directory', async () => {
     const index = await sendRequest('/');
     assert.equal(index.status, 200);
-    assert.match(index.body, /<title>Event Ticketing Gambia<\/title>/);
+    assert.match(index.body, /<title>Events in The Gambia<\/title>/);
 
     const escaped = await sendRequest('/..%2fREADME.md');
     assert.equal(escaped.status, 404);
